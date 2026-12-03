@@ -1,0 +1,19 @@
+name: test
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - run: python -m pip install -r backend/requirements/backend-requirements.txt
+      - run: cd backend && python -m pytest tests -q
+      - run: dotnet build src/LocalAIStudio.GUI/LocalAIStudio.GUI.csproj -c Release -r win-x64 --self-contained false

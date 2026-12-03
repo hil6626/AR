@@ -52,9 +52,25 @@ def test_real_image_upscale(tmp_path: Path):
         assert image.size == (32, 24)
 
 
-def test_missing_face_engine_is_explicitly_blocked():
+def test_real_face_detection_returns_count_and_engine(tmp_path: Path):
+    source = tmp_path / "plain.jpg"
+    Image.new("RGB", (160, 120), (210, 210, 210)).save(source)
+    with source.open("rb") as stream:
+        response = client.post(
+            "/api/face/detect",
+            files={"file": ("plain.jpg", stream, "image/jpeg")},
+            headers={"X-Local-AI-Token": ACCESS_TOKEN},
+        )
+    assert response.status_code == 200
+    body = response.json()
+    assert body["engine"] == "opencv-haar"
+    assert isinstance(body["count"], int)
+    assert isinstance(body["faces"], list)
+
+
+def test_missing_face_recognition_engine_is_explicitly_blocked():
     response = client.post(
-        "/api/face/detect",
+        "/api/face/recognize",
         files={"file": ("face.jpg", b"not-used", "image/jpeg")},
         headers={"X-Local-AI-Token": ACCESS_TOKEN},
     )

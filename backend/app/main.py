@@ -5,6 +5,8 @@ import os
 import shutil
 import subprocess
 import threading
+import shutil
+import cv2
 from pathlib import Path
 from typing import Any
 
@@ -76,10 +78,37 @@ def validate_local_files(paths: list[str]) -> None:
 
 @app.post("/api/face/detect", dependencies=[Depends(require_token)])
 def face_detect(file: UploadFile = File(...)):
-    raise HTTPException(
-        status_code=501,
-        detail="No licensed face engine is installed. Upload and authorization validation succeeded, but detection is unavailable.",
-    )
+    if file.content_type not in {"image/jpeg", "image/png", "image/bmp", "image/webp"}:
+        raise HTTPException(status_code=400, detail="Only JPEG, PNG, BMP, or WebP images are supported")
+    input_dir = data_directory() / "input"
+    input_dir.mkdir(parents=True, exist_ok=True)
+    source = input_dir / Path(file.filename or "face").name
+    with source.open("wb") as stream:
+        shutil.copyfileobj(file.file, stream)
+    try:
+        image = cv2.imread(str(source))
+        if image is None:
+            raise HTTPException(status_code=400, detail="Image cannot be decoded")
+        gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+        cascade_path = cv2.data.haarcascades + "haarcascade_frontalface_default.xml"
+        detector = cv2.CascadeClassifier(cascade_path)
+        faces = detector.detectMultiScale(gray, scaleFactor=1.1, minNeighbors=5, minSize=(24, 24))
+    except HTTPException:
+        raise
+    except Exception as error:
+        raise HTTPException(status_code=500, detail=f"Face detection failed: {error}")
+    detections = [
+        {"x": int(x), "y": int(y), "width": int(width), "height": int(height), "confidence": None}
+        for x, y, width, height in faces
+    ]
+    return {
+        "input_file": str(source),
+        "engine": "opencv-haar",
+        "count": len(detections),
+        "faces": detections,
+        "authorization_required": True,
+        "synthetic_content_warning": "Any face processing output must be labeled as synthetic.",
+    }
 
 
 @app.post("/api/face/recognize", dependencies=[Depends(require_token)])
