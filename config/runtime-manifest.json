@@ -1,0 +1,9 @@
+{
+  "listen_host": "127.0.0.1",
+  "default_port": 8765,
+  "backend": "python",
+  "desktop": "WPF/.NET 10",
+  "database": "SQLite",
+  "model_download": "HTTP/HTTPS with optional SHA256",
+  "secrets": "Local protected token file; Windows DPAPI integration is pending"
+}

@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/LocalAIStudio.Core/LocalAIStudio.Core.csproj" />
+    <Project Path="src/LocalAIStudio.GUI/LocalAIStudio.GUI.csproj" />
+    <Project Path="src/LocalAIStudio.Infrastructure/LocalAIStudio.Infrastructure.csproj" />
+    <Project Path="src/LocalAIStudio.ModelManager/LocalAIStudio.ModelManager.csproj" />
+    <Project Path="src/LocalAIStudio.Models/LocalAIStudio.Models.csproj" />
+    <Project Path="src/LocalAIStudio.TaskManager/LocalAIStudio.TaskManager.csproj" />
+  </Folder>
+</Solution>

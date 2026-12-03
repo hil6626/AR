@@ -1,0 +1,10 @@
+{
+  "dotnet": "10.0.403",
+  "python_initial_baseline": "3.11.x",
+  "python_current_environment": "3.14.2",
+  "fastapi": "0.165.0",
+  "uvicorn": "0.55.0",
+  "pydantic": "2.14.4",
+  "sqlalchemy": "2.1.9",
+  "pillow": "11.3.0"
+}

@@ -1,0 +1,10 @@
+[
+  {
+    "model_id": "insightface-buffalo-l",
+    "name": "InsightFace Buffalo L",
+    "category": "face",
+    "commercial_use": "unknown",
+    "redistribution": "unknown",
+    "verified": false
+  }
+]
